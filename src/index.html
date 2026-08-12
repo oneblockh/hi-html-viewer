@@ -25,18 +25,17 @@
         <br>
     </div>
     <div id="hi_html_viewer_menu" style="display: none;">
-        <div id="hi_html_viewer_menu_side" role="menubar">
-            <button id="hi_html_viewer_open-file_button" title="打开文件" onclick="document.getElementById('hi_html_viewer_open_file_input').click()">打开文件</button>
-            <button id="hi_html_viewer_clean_button" title="清空内容" onclick="hi_html_viewer_clean()">清空内容</button>
-            <button id="hi_html_viewer_url_button" title="输入URL" onclick="hi_html_viewer_url()">输入URL</button>
-            <button id="hi_html_viewer_copy-url_button" title="复制URL" onclick="hi_html_viewer_copy_url()">复制URL</button>
-            <button id="hi_html_viewer_copy-file_button" title="拷贝文件" onclick="hi_html_viewer_copy_file()">拷贝文件</button>
-            <button id="hi_html_viewer_input-code_button" title="输入代码" onclick="hi_html_viewer_input_code()">输入代码</button>
-            <button id="hi_html_viewer_clipboard-code_button" title="粘贴代码" onclick="hi_html_viewer_clipboard_code()">粘贴代码</button>
-            <button id="hi_html_viewer_option_show_button" title="选项..." onclick="hi_html_viewer_option_show()">选项...</button>
-            <input type="file" id="hi_html_viewer_open_file_input" style="display: none;" onchange="hi_html_viewer_open_file(this)">
-        </div>
-        <dialog id="hi_html_viewer_option" role="dialog" aria-labelledby="选项" close>
+        <button id="hi_html_viewer_open-file_button" title="打开文件" onclick="document.getElementById('hi_html_viewer_open_file_input').click()">打开文件</button>
+        <button id="hi_html_viewer_clean_button" title="清空内容" onclick="hi_html_viewer_clean()">清空内容</button>
+        <button id="hi_html_viewer_url_button" title="输入URL" onclick="hi_html_viewer_url()">输入URL</button>
+        <button id="hi_html_viewer_copy-url_button" title="复制URL" onclick="hi_html_viewer_copy_url()">复制URL</button>
+        <button id="hi_html_viewer_copy-file_button" title="拷贝文件" onclick="hi_html_viewer_copy_file()">拷贝文件</button>
+        <button id="hi_html_viewer_input-code_button" title="输入代码" onclick="hi_html_viewer_input_code()">输入代码</button>
+        <button id="hi_html_viewer_clipboard-code_button" title="粘贴代码" onclick="hi_html_viewer_clipboard_code()">粘贴代码</button>
+        <button id="hi_html_viewer_option_show_button" title="选项..." onclick="hi_html_viewer_option_show()">选项...</button>
+        <input type="file" id="hi_html_viewer_open_file_input" style="display: none;" onchange="hi_html_viewer_open_file(this)">
+    </div>
+    <dialog id="hi_html_viewer_option" role="dialog" aria-labelledby="选项" close>
             <span id="hi_html_viewer_option_title" style="float:left;">选项</span>
             <button id="hi_html_viewer_option_hide_title_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()" style="float:right;">✕</button>
             <br>
@@ -54,6 +53,14 @@
                         <select id="hi_html_viewer_show_utf-8" title="在链接里添加UTF-8属性">
                             <option id="hi_html_viewer_show_utf-8_select_option_1" value="yes" selected>添加</option>
                             <option id="hi_html_viewer_show_utf-8_select_option_2" value="no">不添加</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div>
+                        <span id="hi_html_viewer_hide_menu_title">自动隐藏菜单栏</span>
+                        <select id="hi_html_viewer_hide_menu" title="自动隐藏菜单栏">
+                            <option id="hi_html_viewer_hide_menu_select_option_1" value="yes" selected>隐藏</option>
+                            <option id="hi_html_viewer_hide_menu_select_option_2" value="no">不隐藏</option>
                         </select>
                     </div>
                     <br>
@@ -111,16 +118,15 @@
                     <h2 id="hi_html_viewer_option_about_tag">关于项目</h2>
                     <h3>hi html viewer</h3>
                     <p id="hi_html_viewer_option_about_describe">一个轻量多功能的html查看器</p>
-                    <p>v1.6.12</p>
+                    <p>v1.7.0</p>
                     <button title="访问仓库" id="hi_html_viewer_option_open_repository_button" onclick="hi_html_viewer_option_open_repository()" role="link">访问仓库</button>
                     <span>|</span>
                     <button title="访问版本库" id="hi_html_viewer_option_open_releases_button" onclick="hi_html_viewer_option_open_releases()" role="link">访问版本库</button>
                 </div>
             </div>
             <div style="border-bottom: 1px solid var(--hi_html_viewer-main-color);margin-bottom: 11px;"></div>
-            <button id="hi_html_viewer_option_hide_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()" style="width: 100%;">关闭窗口</button>
+            <button id="hi_html_viewer_option_hide_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()" style="width: 100%;height:30px;">关闭窗口</button>
         </dialog>
-    </div>
 </header>
 <iframe id="hi_html_viewer_main_preview" title="hi html viewer" frameBorder="0" width="100%" height="100%" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-top-navigation-by-user-activation allow-same-origin" src="data:text/html;text," role="main"></iframe>
 </body>

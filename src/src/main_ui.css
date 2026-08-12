@@ -39,8 +39,9 @@ body{
     box-shadow: var(--hi_html_viewer-line-shadow);
     border-radius: 25px;
     padding: 12px 19px;
-    gap: 6px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     opacity:1;
 }
 
@@ -51,6 +52,9 @@ body{
     border-radius: 25px;
     padding: 12px 19px;
     margin-top: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     transition: var(--hi_html_viewer-transition-action);
     animation: hi_html_viewer_menu_open_window 0.19s;
 }
@@ -85,12 +89,6 @@ body{
     transition: var(--hi_html_viewer-transition-action);
 }
 
-#hi_html_viewer_menu_side{
-    display: flex;
-    flex-wrap: wrap;
-    gap:6px;
-}
-
 #hi_html_viewer_top_side button{
     border-radius: 25px;
     border: 2px solid transparent;
@@ -108,15 +106,16 @@ body{
     color:var(--hi_html_viewer-main-color);
     margin-bottom: 3px;
     padding-bottom: 3px;
+    display: flex;
     transition:var(--hi_html_viewer-transition-action);
 }
 
-#hi_html_viewer_top_side button:hover,#hi_html_viewer_menu button:hover,#hi_html_viewer_text_url:hover{
+#hi_html_viewer_top_side button:hover,#hi_html_viewer_menu button:hover,#hi_html_viewer_text_url:hover,#hi_html_viewer_option button:hover{
     box-shadow: 0 0 5px 2px rgba(199,199,199,0.25);
     border:2px solid var(--hi_html_viewer-main-color);
 }
 
-#hi_html_viewer_show_utf-8,#hi_html_viewer_top_side_transparent,#hi_html_viewer_choose_theme,#hi_html_viewer_backgorund_transparent,#hi_html_viewer_app_language,#hi_html_viewer_backgorund_transparent_color{
+#hi_html_viewer_option_settings div select{
     background-color: transparent;
     box-shadow: var(--hi_html_viewer-line-shadow);
     border-radius: 19px;
@@ -127,11 +126,11 @@ body{
     width: 200px;
 }
 
-#hi_html_viewer_show_utf-8 option,#hi_html_viewer_top_side_transparent option,#hi_html_viewer_choose_theme option,#hi_html_viewer_backgorund_transparent option,#hi_html_viewer_app_language option,#hi_html_viewer_backgorund_transparent_color option{
+#hi_html_viewer_option_settings div select option{
     color: black;
 }
 
-#hi_html_viewer_show_utf-8:hover,#hi_html_viewer_top_side_transparent:hover,#hi_html_viewer_choose_theme:hover,#hi_html_viewer_backgorund_transparent:hover,#hi_html_viewer_app_language:hover,#hi_html_viewer_backgorund_transparent_color:hover{
+#hi_html_viewer_option_settings div select:hover{
     box-shadow: 0 0 5px 2px rgba(199,199,199,0.25);
     border:2px solid var(--hi_html_viewer-main-color);
 }
@@ -140,11 +139,7 @@ body{
     float: right;
 }
 
-#hi_html_viewer_menu_side button{
-    display: flex;
-}
-
-#hi_html_viewer_menu_side button svg{
+#hi_html_viewer_menu button svg{
     width: 22px;
     height: 22px;
     margin-left: 5px;
@@ -156,7 +151,7 @@ body{
     padding: 1px;
 }
 
-#hi_html_viewer_menu_side button svg g g,#hi_html_viewer_top_side button svg g g{
+#hi_html_viewer_menu button svg g g,#hi_html_viewer_top_side button svg g g{
     stroke: var(--hi_html_viewer-main-color);
 }
 
@@ -174,6 +169,18 @@ body{
     background-color: rgba(25,25,25, 0.3);
 }
 
+#hi_html_viewer_option button{
+    border-radius: 19px;
+    border: 2px solid transparent;
+    background-color: transparent;
+    box-shadow: var(--hi_html_viewer-line-shadow);
+    color:var(--hi_html_viewer-main-color);
+    margin-bottom: 3px;
+    padding-bottom: 3px;
+    text-align: center;
+    transition:var(--hi_html_viewer-transition-action);
+}
+
 #hi_html_viewer_option_hide_button{
     padding: 3px 0;
 }
@@ -185,7 +192,8 @@ body{
     padding: 11px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--hi_html_viewer-main-color) transparent; 
+    scrollbar-color: var(--hi_html_viewer-main-color) transparent;
+    scrollbar-arrow-color:transparent;
     animation: hi_html_viewer_option_choose_page 0.3s;
 }
 
@@ -195,8 +203,12 @@ body{
 }
 
 #hi_html_viewer_option_settings::-webkit-scrollbar-thumb,#hi_html_viewer_option_about::-webkit-scrollbar-thumb{
-     background:  var(--hi_html_viewer-main-color);
+     background: var(--hi_html_viewer-main-color);
      border-radius: 11px;
+}
+
+#hi_html_viewer_option_settings::-webkit-scrollbar-button,#hi_html_viewer_option_about::-webkit-scrollbar-button{
+    opacity: 0;
 }
 
 @keyframes hi_html_viewer_option_choose_page{
