@@ -54,20 +54,22 @@ function hi_html_viewer_right(){
 
 //刷新框架
 function hi_html_viewer_refresh_frame() {
-    const iframe = document.getElementById('hi_html_viewer_main_preview');
+    const iframe = document.getElementById("hi_html_viewer_main_preview");
     iframe.contentWindow.location.replace(iframe.src);
 }
 
 //菜单栏的显示和隐藏
 function hi_html_viewer_menu_show() {
-  const menu = document.getElementById('hi_html_viewer_menu');
+  const menu = document.getElementById("hi_html_viewer_menu");
+  const button_x = document.getElementById("hi_html_viewer_menu_button").getBoundingClientRect();
+  menu.style.left = button_x.left-100 + "px";
   menu.style.display = menu.style.display === 'none' ? 'flex' : 'none';
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-  const full_screen_var = document.getElementById('hi_html_viewer_menu');
-  window.addEventListener('blur', function () {
-    if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+document.addEventListener("DOMContentLoaded", function () {
+  const full_screen_var = document.getElementById("hi_html_viewer_menu");
+  window.addEventListener("blur", function () {
+    if (document.activeElement && document.activeElement.tagName === "IFRAME") {
       full_screen_var.style.display = 'none';
     }
   });
@@ -306,68 +308,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-//这是透明化顶部栏和菜单栏的设置
-document.addEventListener('DOMContentLoaded', function () {
-  let hi_html_viewer_show_bar_transparent_storage = localStorage.getItem("hi_html_viewer_show_bar_transparent_storage");
-  const top_side= document.getElementById('hi_html_viewer_side');
-  if(hi_html_viewer_show_bar_transparent_storage =="yes"){
-      top_side.style.opacity="0.5"
-      localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","yes");
-      document.getElementById("hi_html_viewer_top_side_transparent").value ="yes"
-    } else if(hi_html_viewer_show_bar_transparent_storage =="more"){
-        top_side.style.opacity="0.25"
-        localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","more");
-        document.getElementById("hi_html_viewer_top_side_transparent").value ="more"
-    } else if(hi_html_viewer_show_bar_transparent_storage =="no"){
-        top_side.style.opacity="1"
-        localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","no");
-        document.getElementById("hi_html_viewer_top_side_transparent").value ="no"
-    } else{
-        top_side.style.opacity="1"
-        localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","no");
-        document.getElementById("hi_html_viewer_top_side_transparent").value ="no"
-    }
-  document.getElementById('hi_html_viewer_top_side_transparent').addEventListener('change', function () {
-    const top_side= document.getElementById('hi_html_viewer_side');
-    const value_option = this.value;
-      if(value_option =="yes"){
-        top_side.style.opacity="0.5"
-        localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","yes")
-      } else if(value_option =="more"){
-          top_side.style.opacity="0.25"
-          localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","more")
-      } else if(value_option =="no"){
-          top_side.style.opacity="1"
-          localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","no")
-      }
-      else{
-          top_side.style.opacity="1"
-          localStorage.setItem("hi_html_viewer_show_bar_transparent_storage","no")
-      }
-  });
-})
-
-
 
 //这个是框架透明化
 //background-color: var(--hi_html_viewer-app-backgorund-glass-color);
 document.addEventListener('DOMContentLoaded', function () {
   let hi_html_viewer_backgorund_transparent_storage = localStorage.getItem("hi_html_viewer_backgorund_transparent_storage");
   const background_transparent= document.getElementById('hi_html_viewer_main_preview');
+  const top_side_transparent= document.getElementById('hi_html_viewer_top_side');
   if(hi_html_viewer_backgorund_transparent_storage =="yes"){
     background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
+    top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="yes"
   } else if(hi_html_viewer_backgorund_transparent_storage =="no"){
     background_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
+    top_side_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","no");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="no"
   }else if(hi_html_viewer_backgorund_transparent_storage =="more"){
     background_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
+    top_side_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","more");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="more"
   } else{
     background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
+    top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="yes"
   }
@@ -376,15 +341,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const value_option = this.value;
       if(value_option =="yes"){
         background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
+        top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
         localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes")
       } else if(value_option =="no"){
           background_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
+          top_side_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
           localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","no");
       }else if(value_option =="more"){
           background_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
+          top_side_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
           localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","more");
       } else{
           background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
+          top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
           localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes");
       }
   });
@@ -537,6 +506,10 @@ function hi_html_viewer_app_data_clean(){
 //这是选项界面的窗口
 function hi_html_viewer_option_show(){
   document.getElementById('hi_html_viewer_option').showModal();
+  if (hi_html_viewer_hide_menu_bar==1){
+      const menu = document.getElementById("hi_html_viewer_menu");
+      menu.style.display = "none";
+  }
 }
 
 function hi_html_viewer_option_hide(){
@@ -558,42 +531,3 @@ function hi_html_viewer_option_open_releases() {
     window.open("https://github.com/oneblockh/hi-html-viewer/releases")
   }
 };
-
-
-
-//这个是边栏拖动,但是可能还有一些bug
-document.addEventListener('DOMContentLoaded', function () {
-  const app_side_top = document.getElementById('hi_html_viewer_side');
-  const app_side_bar = document.getElementById('hi_html_viewer_top_side');
-  let side_x_y=[]
-  let timer, dragging,app_max_width;
-  app_side_bar.onpointerdown = xy => {
-    side_x_y[0] = xy.clientX;
-    side_x_y[1] = xy.clientY;
-    side_x_y[2] = parseFloat(getComputedStyle(app_side_top).left) || 0;
-    side_x_y[3] = parseFloat(getComputedStyle(app_side_top).top) || 0;
-    timer = setTimeout(() => {
-      dragging = true;
-      app_side_bar.setPointerCapture(xy.pointerId);
-    }, 255);
-  }
-  app_side_bar.onpointermove = xy => {
-      if (!dragging) {
-      if (Math.abs(xy.clientX - side_x_y[0]) > 15 || Math.abs(xy.clientY - side_x_y[1]) > 15) clearTimeout(timer);
-      return;
-    }
-    const parent = app_side_top.offsetParent || document.documentElement;
-    if (parent.clientWidth <500){
-      app_max_width =0;
-    } else{
-      app_max_width=0-(parent.clientWidth /1.65)-(parent.clientWidth /20)
-    }
-    app_side_top.style.left = Math.max(app_max_width, Math.min(side_x_y[2] + xy.clientX - side_x_y[0], parent.clientWidth - app_side_top.offsetWidth)) + 'px';
-    app_side_top.style.top = Math.max(0, Math.min(side_x_y[3] + xy.clientY - side_x_y[1], parent.clientHeight - app_side_top.offsetHeight)) + 'px';
-  }
-  app_side_bar.onpointerup = app_side_bar.onpointercancel = () => {
-    clearTimeout(timer);
-    dragging = false;
-  }
-  app_side_bar.oncontextmenu = xy => xy.preventDefault();
-});

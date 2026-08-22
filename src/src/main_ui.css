@@ -11,36 +11,31 @@ body{
 }
 
 #hi_html_viewer_main_preview{
-    border-radius: 11px;
+    border-bottom-left-radius: 11px;
+    border-bottom-right-radius: 11px;
     background-color: var(--hi_html_viewer-app-backgorund-glass-color);
-    border-radius: 11px;
     backdrop-filter: var(--hi_html_viewer-glass-backdrop-filter);
+    box-shadow: var(--hi_html_viewer-line-shadow);
     border:none;
 }
 
 #hi_html_viewer_side{
-    position: fixed;
-    z-index: 123456789;
     left: 0px;
     right: 0px;
-    margin-left:auto;
-    margin-right:auto;
-    margin-top: 9px;
-    min-width: 412px;
-    max-width: 500px;
-    touch-action:none;
-    user-select:none;
+    width: 100%;
+    margin-top: 2px;
 }
 
 #hi_html_viewer_top_side{
-    background-color: var(--hi_html_viewer-glass-color);
+    background-color: var(--hi_html_viewer-app-backgorund-glass-color);
     height: 25px;
     backdrop-filter:var(--hi_html_viewer-glass-backdrop-filter);
     box-shadow: var(--hi_html_viewer-line-shadow);
-    border-radius: 25px;
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
     padding: 12px 19px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
     opacity:1;
 }
@@ -49,12 +44,16 @@ body{
     background-color: var(--hi_html_viewer-glass-color);
     backdrop-filter:var(--hi_html_viewer-glass-backdrop-filter);
     box-shadow: var(--hi_html_viewer-line-shadow);
+    width: 116px;
     border-radius: 25px;
     padding: 12px 19px;
     margin-top: 9px;
+    margin: 0 auto 0;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    position: absolute;
+    z-index: 123456789;
     transition: var(--hi_html_viewer-transition-action);
     animation: hi_html_viewer_menu_open_window 0.19s;
 }
@@ -99,6 +98,7 @@ body{
 }
 
 #hi_html_viewer_menu button{
+    width: 116px;
     border-radius: 19px;
     border: 2px solid transparent;
     background-color: transparent;
@@ -197,17 +197,17 @@ body{
     animation: hi_html_viewer_option_choose_page 0.3s;
 }
 
-#hi_html_viewer_option_settings::-webkit-scrollbar-track,#hi_html_viewer_option_about::-webkit-scrollbar-track{
+::-webkit-scrollbar-track{
     background: transparent;
     border-radius: 11px;
 }
 
-#hi_html_viewer_option_settings::-webkit-scrollbar-thumb,#hi_html_viewer_option_about::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb{
      background: var(--hi_html_viewer-main-color);
      border-radius: 11px;
 }
 
-#hi_html_viewer_option_settings::-webkit-scrollbar-button,#hi_html_viewer_option_about::-webkit-scrollbar-button{
+::-webkit-scrollbar-button{
     opacity: 0;
 }
 
