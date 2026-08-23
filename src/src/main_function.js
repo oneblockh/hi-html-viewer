@@ -11,11 +11,11 @@ hi_html_viewer_url_list_number=0;
 
 //输入链接(url)
 //还有一个输入链接的按钮,打开文件和输入代码和粘贴代码的按钮也有一些
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
 const input_url  = document.getElementById('hi_html_viewer_text_url');
 const iframe = document.getElementById('hi_html_viewer_main_preview');
-input_url.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
+input_url.addEventListener('keydown', function (_input) {
+    if (_input.key === 'Enter') {
       let url = input_url.value.trim();
       if (!url) return;
       hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
@@ -61,16 +61,25 @@ function hi_html_viewer_refresh_frame() {
 //菜单栏的显示和隐藏
 function hi_html_viewer_menu_show() {
   const menu = document.getElementById("hi_html_viewer_menu");
-  const button_x = document.getElementById("hi_html_viewer_menu_button").getBoundingClientRect();
-  menu.style.left = button_x.left-100 + "px";
-  menu.style.display = menu.style.display === 'none' ? 'flex' : 'none';
+  menu.style.left = document.getElementById("hi_html_viewer_menu_button").getBoundingClientRect().left-100 + "px";
+  menu.style.display = menu.style.display === "none" ? "flex" : "none";
+}
+
+function hi_html_viewer_menu_auto_hide(){
+  if (hi_html_viewer_hide_menu_bar==1){
+    const menu = document.getElementById("hi_html_viewer_menu");
+    menu.style.display = "none";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   const full_screen_var = document.getElementById("hi_html_viewer_menu");
+  window.addEventListener("resize", function () {
+    full_screen_var.style.display = "none";
+  });
   window.addEventListener("blur", function () {
     if (document.activeElement && document.activeElement.tagName === "IFRAME") {
-      full_screen_var.style.display = 'none';
+      full_screen_var.style.display = "none";
     }
   });
 });
@@ -100,8 +109,8 @@ function hi_html_viewer_menu_full_screen(element) {
 
 //菜单栏的功能
 function hi_html_viewer_open_file(open_file){
-  const iframe = document.getElementById('hi_html_viewer_main_preview');
-  const input_url  = document.getElementById('hi_html_viewer_text_url');
+  const iframe = document.getElementById("hi_html_viewer_main_preview");
+  const input_url  = document.getElementById("hi_html_viewer_text_url");
   const file = open_file.files[0];
   if (!file) return;
   const open_file_read = new FileReader();
@@ -118,10 +127,7 @@ function hi_html_viewer_open_file(open_file){
   }
   open_file_read.readAsText(file, "UTF-8");
   open_file.value = "";
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_clean(){
@@ -129,19 +135,16 @@ function hi_html_viewer_clean(){
   //下面是两个变量是重置列表
   hi_html_viewer_url_list = [];
   hi_html_viewer_url_list_number=0;
-  const iframe = document.getElementById('hi_html_viewer_main_preview');
-  const input_code = document.getElementById('hi_html_viewer_text_url');
+  const iframe = document.getElementById("hi_html_viewer_main_preview");
+  const input_code = document.getElementById("hi_html_viewer_text_url");
   iframe.src = "data:text;text,";
   input_code.value ="";
-  if (hi_html_viewer_hide_menu_bar==1){
-    const menu = document.getElementById("hi_html_viewer_menu");
-    menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_url(){
-  const iframe = document.getElementById('hi_html_viewer_main_preview');
-  const input_url  = document.getElementById('hi_html_viewer_text_url');
+  const iframe = document.getElementById("hi_html_viewer_main_preview");
+  const input_url  = document.getElementById("hi_html_viewer_text_url");
   let url = prompt("请输入URL", "");
   if (url !== null) {
     if (!url) return;
@@ -152,10 +155,7 @@ function hi_html_viewer_url(){
     iframe.src = url;
     input_url.value =url
   }
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_copy_url(){
@@ -163,29 +163,23 @@ function hi_html_viewer_copy_url(){
     let copy_url=hi_html_viewer_url_list[hi_html_viewer_url_list_number-1];
     navigator.clipboard.writeText(copy_url);
   }
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_copy_file(){
   if(hi_html_viewer_url_list_number>0){
-    const copy_file = document.createElement('a');
+    const copy_file = document.createElement("a");
     copy_file.href = hi_html_viewer_url_list[hi_html_viewer_url_list_number-1];
     copy_file.download = "copy_file.html";
     copy_file.target = "_blank";
     copy_file.click();
   }
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_input_code(){
-  const iframe = document.getElementById('hi_html_viewer_main_preview');
-  const input_code = document.getElementById('hi_html_viewer_text_url');
+  const iframe = document.getElementById("hi_html_viewer_main_preview");
+  const input_code = document.getElementById("hi_html_viewer_text_url");
   let default_code_config = "data:text/html;charset=utf-8;base64,"
   if (hi_html_viewer_show_text_unicode ==0){default_code_config = "data:text/html;base64,"}
   url = default_code_config+hi_html_viewer_base64(prompt("请输入html代码",""));
@@ -197,15 +191,12 @@ function hi_html_viewer_input_code(){
     iframe.src = url;
     input_code.value =url;
   }
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 async function hi_html_viewer_clipboard_code(){
-  const iframe = document.getElementById('hi_html_viewer_main_preview');
-  const input_code = document.getElementById('hi_html_viewer_text_url');
+  const iframe = document.getElementById("hi_html_viewer_main_preview");
+  const input_code = document.getElementById("hi_html_viewer_text_url");
   let clipboard_code;
   try{
     const code = await navigator.clipboard.readText();
@@ -223,10 +214,7 @@ async function hi_html_viewer_clipboard_code(){
     iframe.src = url;
     input_code.value =url;
   }
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  hi_html_viewer_menu_auto_hide()
 }
 
 //下面的这个函数别删！！！
@@ -241,7 +229,7 @@ function hi_html_viewer_base64(str) {
 //是否强制UTF-8显示
 //下面的变量别删！！！
 hi_html_viewer_show_text_unicode=1
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   let hi_html_viewer_show_utf_storage = localStorage.getItem("hi_html_viewer_utf-8_storage");
   if(hi_html_viewer_show_utf_storage =="yes"){
       hi_html_viewer_show_text_unicode=1
@@ -256,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem("hi_html_viewer_utf-8_storage","yes");
         document.getElementById("hi_html_viewer_show_utf-8").value ="yes"
     }
-  document.getElementById('hi_html_viewer_show_utf-8').addEventListener('change', function () {
+  document.getElementById("hi_html_viewer_show_utf-8").addEventListener("change", function () {
     const value_option = this.value;
     if(value_option =="yes"){
       hi_html_viewer_show_text_unicode=1
@@ -276,7 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
 //这是点击菜单栏的按钮后自动隐藏菜单栏的设置
 //下面的变量别删！！！
 hi_html_viewer_hide_menu_bar=0
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   let hi_html_viewer_hide_menu_storage = localStorage.getItem("hi_html_viewer_hide_menu_storage");
   if(hi_html_viewer_hide_menu_storage =="yes"){
       hi_html_viewer_hide_menu_bar=1
@@ -291,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem("hi_html_viewer_hide_menu_storage","yes");
         document.getElementById("hi_html_viewer_hide_menu").value ="yes"
     }
-  document.getElementById('hi_html_viewer_hide_menu').addEventListener('change', function () {
+  document.getElementById("hi_html_viewer_hide_menu").addEventListener("change", function () {
     const value_option = this.value;
     if(value_option =="yes"){
       hi_html_viewer_hide_menu_bar=1
@@ -311,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 //这个是框架透明化
 //background-color: var(--hi_html_viewer-app-backgorund-glass-color);
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   let hi_html_viewer_backgorund_transparent_storage = localStorage.getItem("hi_html_viewer_backgorund_transparent_storage");
   const background_transparent= document.getElementById('hi_html_viewer_main_preview');
   const top_side_transparent= document.getElementById('hi_html_viewer_top_side');
@@ -336,8 +324,8 @@ document.addEventListener('DOMContentLoaded', function () {
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="yes"
   }
-  document.getElementById('hi_html_viewer_backgorund_transparent').addEventListener('change', function () {
-    const background_transparent= document.getElementById('hi_html_viewer_main_preview');
+  document.getElementById("hi_html_viewer_backgorund_transparent").addEventListener("change", function () {
+    const background_transparent= document.getElementById("hi_html_viewer_main_preview");
     const value_option = this.value;
       if(value_option =="yes"){
         background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
@@ -361,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   let hi_html_viewer_backgorund_transparent_color_storage = localStorage.getItem("hi_html_viewer_backgorund_transparent_color_storage");
   const background_transparent= document.body;
   if(hi_html_viewer_backgorund_transparent_color_storage =="yes"){
@@ -377,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function () {
     localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","yes");
     document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="yes"
   }
-  document.getElementById('hi_html_viewer_backgorund_transparent_color').addEventListener('change', function () {
+  document.getElementById("hi_html_viewer_backgorund_transparent_color").addEventListener("change", function () {
     const background_transparent= document.body;
     const value_option = this.value;
       if(value_option =="yes"){
@@ -441,7 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
 //这个是语言切换的选项
 //语言配置文件在"add_render.js"里
 //hi_html_viewer_app_language_config()
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   const lang = navigator.language || navigator.userLanguage;
   let hi_html_viewer_language_storage = localStorage.getItem("hi_html_viewer_language_storage");
   if(hi_html_viewer_language_storage =="简体中文"){
@@ -460,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById("hi_html_viewer_app_language").value ="english"
       document.documentElement.lang ="en"
   } else{
-      if(lang.startsWith('zh')){
+      if(lang.startsWith("zh")){
         hi_html_viewer_app_language_简体中文_config();
         localStorage.setItem("hi_html_viewer_language_storage","简体中文");
         document.getElementById("hi_html_viewer_app_language").value ="简体中文"
@@ -472,7 +460,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.lang ="en"
       }
   }
-    document.getElementById('hi_html_viewer_app_language').addEventListener('change', function () {
+    document.getElementById("hi_html_viewer_app_language").addEventListener("change", function () {
       const value_option = this.value;
       if(value_option =="简体中文"){
         hi_html_viewer_app_language_简体中文_config();
@@ -494,6 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 })
 
+
 function hi_html_viewer_app_data_clean(){
   localStorage.removeItem("hi_html_viewer_utf-8_storage")
   localStorage.removeItem("hi_html_viewer_show_bar_transparent_storage")
@@ -505,15 +494,12 @@ function hi_html_viewer_app_data_clean(){
 
 //这是选项界面的窗口
 function hi_html_viewer_option_show(){
-  document.getElementById('hi_html_viewer_option').showModal();
-  if (hi_html_viewer_hide_menu_bar==1){
-      const menu = document.getElementById("hi_html_viewer_menu");
-      menu.style.display = "none";
-  }
+  document.getElementById("hi_html_viewer_option").showModal();
+  hi_html_viewer_menu_auto_hide()
 }
 
 function hi_html_viewer_option_hide(){
-  document.getElementById('hi_html_viewer_option').close();
+  document.getElementById("hi_html_viewer_option").close();
 }
 
 function hi_html_viewer_option_open_repository() {
