@@ -348,7 +348,8 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 
-
+//这是背景透明化
+//background_transparent.style.backgroundColor="var(--hi_html_viewer-background-color)"
 document.addEventListener("DOMContentLoaded", function () {
   let hi_html_viewer_backgorund_transparent_color_storage = localStorage.getItem("hi_html_viewer_backgorund_transparent_color_storage");
   const background_transparent= document.body;
@@ -361,9 +362,15 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","no");
     document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="no"
   } else{
-    background_transparent.style.backgroundColor="var(--hi_html_viewer-background-color)"
-    localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","yes");
-    document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="yes"
+    if (window.__TAURI__) {
+      background_transparent.style.backgroundColor="var(--hi_html_viewer-background-color)"
+      localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","yes");
+      document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="yes"
+    } else {
+      background_transparent.style.backgroundColor="var(--hi_html_viewer-app-bg-color)"
+      localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","no");
+      document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="no"
+    }
   }
   document.getElementById("hi_html_viewer_backgorund_transparent_color").addEventListener("change", function () {
     const background_transparent= document.body;
@@ -483,14 +490,6 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 
 
-function hi_html_viewer_app_data_clean(){
-  localStorage.removeItem("hi_html_viewer_utf-8_storage")
-  localStorage.removeItem("hi_html_viewer_show_bar_transparent_storage")
-  localStorage.removeItem("hi_html_viewer_backgorund_transparent_storage")
-  localStorage.removeItem("hi_html_viewer_theme_storage")
-  localStorage.removeItem("hi_html_viewer_language_storage")
-  localStorage.clear()
-}
 
 //这是选项界面的窗口
 function hi_html_viewer_option_show(){
@@ -502,6 +501,7 @@ function hi_html_viewer_option_hide(){
   document.getElementById("hi_html_viewer_option").close();
 }
 
+//
 function hi_html_viewer_option_open_repository() {
   if (window.__TAURI__) {
   window.__TAURI__.opener.openUrl("https://github.com/oneblockh/hi-html-viewer");
