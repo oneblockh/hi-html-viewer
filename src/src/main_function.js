@@ -61,7 +61,7 @@ function hi_html_viewer_refresh_frame() {
 //菜单栏的显示和隐藏
 function hi_html_viewer_menu_show() {
   const menu = document.getElementById("hi_html_viewer_menu");
-  menu.style.left = document.getElementById("hi_html_viewer_menu_button").getBoundingClientRect().left-100 + "px";
+  menu.style.left = document.getElementById("hi_html_viewer_menu_button").getBoundingClientRect().left-55 + "px";
   menu.style.display = menu.style.display === "none" ? "flex" : "none";
 }
 

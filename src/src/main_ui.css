@@ -44,14 +44,12 @@ body{
     background-color: var(--hi_html_viewer-glass-color);
     backdrop-filter:var(--hi_html_viewer-glass-backdrop-filter);
     box-shadow: var(--hi_html_viewer-line-shadow);
-    width: 116px;
-    border-radius: 25px;
-    padding: 12px 19px;
+    width: 139px;
+    border-radius: 11px;
     margin-top: 9px;
     margin: 0 auto 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
     position: absolute;
     z-index: 123456789;
     transition: var(--hi_html_viewer-transition-action);
@@ -61,7 +59,6 @@ body{
 @keyframes hi_html_viewer_menu_open_window{
     0%{
         height: 0;
-        padding: 0 19px;
         backdrop-filter:blur(0) saturate(125%);
         box-shadow: 0 0 0 0;
         background-color: transparent;
@@ -72,7 +69,6 @@ body{
         opacity: 0.5;
         backdrop-filter:blur(0.3px) saturate(125%);
         margin-top: 8px;
-        padding: 9px 19px;
         box-shadow: 0 0 0 0;
     }
     100%{opacity: 1;}
@@ -92,20 +88,17 @@ body{
     border-radius: 25px;
     border: 2px solid transparent;
     background-color: transparent;
-    box-shadow: var(--hi_html_viewer-line-shadow);
     color:var(--hi_html_viewer-main-color);
+    box-shadow: var(--hi_html_viewer-line-shadow);
     transition:var(--hi_html_viewer-transition-action);
 }
 
 #hi_html_viewer_menu button{
-    width: 116px;
-    border-radius: 19px;
+    width: 139px;
     border: 2px solid transparent;
     background-color: transparent;
-    box-shadow: var(--hi_html_viewer-line-shadow);
     color:var(--hi_html_viewer-main-color);
-    margin-bottom: 3px;
-    padding-bottom: 3px;
+    padding: 8px 3px;
     display: flex;
     transition:var(--hi_html_viewer-transition-action);
 }
@@ -113,6 +106,38 @@ body{
 #hi_html_viewer_top_side button:hover,#hi_html_viewer_menu button:hover,#hi_html_viewer_text_url:hover,#hi_html_viewer_option button:hover{
     box-shadow: 0 0 5px 2px rgba(199,199,199,0.25);
     border:2px solid var(--hi_html_viewer-main-color);
+}
+
+#hi_html_viewer_menu button svg{
+    width: 22px;
+    height: 22px;
+    margin-left: 5px;
+}
+
+#hi_html_viewer_top_side button svg{
+    width: 16px;
+    height: 16px;
+    padding: 1px;
+}
+
+#hi_html_viewer_menu button svg g g,#hi_html_viewer_top_side button svg g g{
+    stroke: var(--hi_html_viewer-main-color);
+}
+
+#hi_html_viewer_open-file_button{
+    border-radius: 3px;
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+}
+
+#hi_html_viewer_option_show_button{
+    border-radius: 3px;
+    border-bottom-left-radius: 11px;
+    border-bottom-right-radius: 11px;
+}
+
+#hi_html_viewer_clean_button,#hi_html_viewer_url_button,#hi_html_viewer_copy-url_button,#hi_html_viewer_copy-file_button,#hi_html_viewer_input-code_button,#hi_html_viewer_clipboard-code_button{
+    border-radius: 3px;
 }
 
 #hi_html_viewer_option_settings div select{
@@ -137,22 +162,6 @@ body{
 
 #hi_html_viewer_option_settings div select,#hi_html_viewer_option_settings div button{
     float: right;
-}
-
-#hi_html_viewer_menu button svg{
-    width: 22px;
-    height: 22px;
-    margin-left: 5px;
-}
-
-#hi_html_viewer_top_side button svg{
-    width: 16px;
-    height: 16px;
-    padding: 1px;
-}
-
-#hi_html_viewer_menu button svg g g,#hi_html_viewer_top_side button svg g g{
-    stroke: var(--hi_html_viewer-main-color);
 }
 
 #hi_html_viewer_option{
@@ -231,11 +240,7 @@ body{
     transition: var(--hi_html_viewer-transition-action);
 }
 
-#hi_html_viewer_option_settings_button:checked~#hi_html_viewer_option_settings{
-    display: block;
-}
-
-#hi_html_viewer_option_about_button:checked~#hi_html_viewer_option_about{
+#hi_html_viewer_option_settings_button:checked~#hi_html_viewer_option_settings,#hi_html_viewer_option_about_button:checked~#hi_html_viewer_option_about{
     display: block;
 }
 
@@ -245,6 +250,8 @@ body{
     margin-top: 11px;
     margin-bottom: 3px;
     border-radius: 11px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
     padding: 3px;
     padding-left: 9px;
     border: 2px solid transparent;
