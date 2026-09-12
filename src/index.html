@@ -36,9 +36,10 @@
         <input type="file" id="hi_html_viewer_open_file_input" style="display: none;" onchange="hi_html_viewer_open_file(this)">
     </div>
     <dialog id="hi_html_viewer_option" role="dialog" aria-labelledby="选项" close>
-            <span id="hi_html_viewer_option_title" style="float:left;">选项</span>
-            <button id="hi_html_viewer_option_hide_title_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()" style="float:right;">✕</button>
-            <br>
+            <div style="display: flex;">
+                <span id="hi_html_viewer_option_title" style="flex:1">选项</span>
+                <button id="hi_html_viewer_option_hide_title_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()">✕</button>
+            </div>
             <div>
                 <div style="margin-top: 8px;"></div>
                 <input type="radio" id="hi_html_viewer_option_settings_button" name="option_page" value="hi_html_viewer_option_settings_button" checked>
@@ -69,7 +70,6 @@
                         <select id="hi_html_viewer_backgorund_transparent" title="框架透明化">
                             <option id="hi_html_viewer_backgorund_transparent_select_option_1" value="yes" selected>透明</option>
                             <option id="hi_html_viewer_backgorund_transparent_select_option_3" value="more" selected>更透明</option>
-                            <option id="hi_html_viewer_backgorund_transparent_select_option_2" value="no">不透明</option>
                         </select>
                     </div>
                     <br>
@@ -112,7 +112,7 @@
                         <h3 style="margin: 8px;">hi html viewer</h3>
                     </div>
                     <p id="hi_html_viewer_option_about_describe">一个轻量多功能的html查看器</p>
-                    <p>v2.0.200</p>
+                    <p>v2.0.300</p>
                     <button title="访问仓库" id="hi_html_viewer_option_open_repository_button" onclick="hi_html_viewer_option_open_repository()" role="link">访问仓库</button>
                     <span>|</span>
                     <button title="访问版本库" id="hi_html_viewer_option_open_releases_button" onclick="hi_html_viewer_option_open_releases()" role="link">访问版本库</button>

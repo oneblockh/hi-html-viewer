@@ -149,6 +149,8 @@ body{
     transition:var(--hi_html_viewer-transition-action);
     padding: 5px 3px;
     width: 200px;
+    height: 30px;
+    float: right;
 }
 
 #hi_html_viewer_option_settings div select option{
@@ -160,7 +162,9 @@ body{
     border:2px solid var(--hi_html_viewer-main-color);
 }
 
-#hi_html_viewer_option_settings div select,#hi_html_viewer_option_settings div button{
+#hi_html_viewer_app_data_clean{
+    height: 30px;
+    padding: 0 8px;
     float: right;
 }
 

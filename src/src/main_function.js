@@ -308,12 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
     top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes");
     document.getElementById("hi_html_viewer_backgorund_transparent").value ="yes"
-  } else if(hi_html_viewer_backgorund_transparent_storage =="no"){
-    background_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
-    top_side_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
-    localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","no");
-    document.getElementById("hi_html_viewer_backgorund_transparent").value ="no"
-  }else if(hi_html_viewer_backgorund_transparent_storage =="more"){
+  } else if(hi_html_viewer_backgorund_transparent_storage =="more"){
     background_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
     top_side_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
     localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","more");
@@ -331,11 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
         background_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
         top_side_transparent.style.backgroundColor="var(--hi_html_viewer-app-backgorund-glass-color)"
         localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","yes")
-      } else if(value_option =="no"){
-          background_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
-          top_side_transparent.style.backgroundColor="rgba(175,175,175,0.99)"
-          localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","no");
-      }else if(value_option =="more"){
+      } else if(value_option =="more"){
           background_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
           top_side_transparent.style.backgroundColor="rgba(175,175,175,0.125)"
           localStorage.setItem("hi_html_viewer_backgorund_transparent_storage","more");
@@ -362,15 +353,9 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","no");
     document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="no"
   } else{
-    if (window.__TAURI__) {
-      background_transparent.style.backgroundColor="var(--hi_html_viewer-background-color)"
-      localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","yes");
-      document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="yes"
-    } else {
       background_transparent.style.backgroundColor="var(--hi_html_viewer-app-bg-color)"
       localStorage.setItem("hi_html_viewer_backgorund_transparent_color_storage","no");
       document.getElementById("hi_html_viewer_backgorund_transparent_color").value ="no"
-    }
   }
   document.getElementById("hi_html_viewer_backgorund_transparent_color").addEventListener("change", function () {
     const background_transparent= document.body;
