@@ -145,7 +145,10 @@ function hi_html_viewer_clean(){
 function hi_html_viewer_url(){
   const iframe = document.getElementById("hi_html_viewer_main_preview");
   const input_url  = document.getElementById("hi_html_viewer_text_url");
-  let url = prompt("请输入URL", "");
+  let hi_html_viewer_language_storage = localStorage.getItem("hi_html_viewer_language_storage");
+  if (hi_html_viewer_language_storage=="zh_Hans"){let url = prompt("请输入URL", "");}
+  else if (hi_html_viewer_language_storage=="zh_Hant"){let url = prompt("請輸入URL", "");}
+  else{let url = prompt("Please input URL", "");}
   if (url !== null) {
     if (!url) return;
     hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
@@ -182,7 +185,11 @@ function hi_html_viewer_input_code(){
   const input_code = document.getElementById("hi_html_viewer_text_url");
   let default_code_config = "data:text/html;charset=utf-8;base64,"
   if (hi_html_viewer_show_text_unicode ==0){default_code_config = "data:text/html;base64,"}
-  url = default_code_config+hi_html_viewer_base64(prompt("请输入html代码",""));
+  const input_url  = document.getElementById("hi_html_viewer_text_url");
+  let hi_html_viewer_language_storage = localStorage.getItem("hi_html_viewer_language_storage");
+  if (hi_html_viewer_language_storage=="zh_Hans"){url = default_code_config+hi_html_viewer_base64(prompt("请输入html代码",""));}
+  else if (hi_html_viewer_language_storage=="zh_Hant"){url = default_code_config+hi_html_viewer_base64(prompt("請輸入html代碼",""));}
+  else{url = default_code_config+hi_html_viewer_base64(prompt("Please input html code",""));}
   if (url !== default_code_config+"bnVsbA==") {
     hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
     hi_html_viewer_url_list_number=hi_html_viewer_url_list.length;
@@ -424,27 +431,32 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
   const lang = navigator.language || navigator.userLanguage;
   let hi_html_viewer_language_storage = localStorage.getItem("hi_html_viewer_language_storage");
-  if(hi_html_viewer_language_storage =="简体中文"){
-    hi_html_viewer_app_language_简体中文_config();
-    localStorage.setItem("hi_html_viewer_language_storage","简体中文");
+  if(hi_html_viewer_language_storage =="zh_Hans"){
+    hi_html_viewer_app_language_zh_Hans_config();
+    localStorage.setItem("hi_html_viewer_language_storage","zh_Hans");
     document.getElementById("hi_html_viewer_app_language").value ="简体中文"
-    document.documentElement.lang ="zh"
-  } else if(hi_html_viewer_language_storage =="繁體中文"){
-        hi_html_viewer_app_language_繁體中文_config();
-        localStorage.setItem("hi_html_viewer_language_storage","繁體中文");
+    document.documentElement.lang ="zh-Hans"
+  } else if(hi_html_viewer_language_storage =="zh_Hant"){
+        hi_html_viewer_app_language_zh_Hant_config();
+        localStorage.setItem("hi_html_viewer_language_storage","zh_Hant");
         document.getElementById("hi_html_viewer_app_language").value ="繁體中文"
-        document.documentElement.lang ="zh"
+        document.documentElement.lang ="zh-Hant"
   } else if(hi_html_viewer_language_storage =="english"){
       hi_html_viewer_app_language_english_config();
       localStorage.setItem("hi_html_viewer_language_storage","english");
       document.getElementById("hi_html_viewer_app_language").value ="english"
       document.documentElement.lang ="en"
   } else{
-      if(lang.startsWith("zh")){
-        hi_html_viewer_app_language_简体中文_config();
-        localStorage.setItem("hi_html_viewer_language_storage","简体中文");
+      if(lang.startsWith("zh")||lang.startsWith("zh-Hans")){
+        hi_html_viewer_app_language_zh_Hans_config();
+        localStorage.setItem("hi_html_viewer_language_storage","zh_Hans");
         document.getElementById("hi_html_viewer_app_language").value ="简体中文"
-        document.documentElement.lang ="zh"
+        document.documentElement.lang ="zh-Hans"
+      }else if(lang.startsWith("zh-Hant")){
+        hi_html_viewer_app_language_zh_Hans_config();
+        localStorage.setItem("hi_html_viewer_language_storage","zh_Hant");
+        document.getElementById("hi_html_viewer_app_language").value ="繁體中文"
+        document.documentElement.lang ="zh-Hant"
       } else{
         hi_html_viewer_app_language_english_config();
         localStorage.setItem("hi_html_viewer_language_storage","english");
@@ -455,13 +467,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("hi_html_viewer_app_language").addEventListener("change", function () {
       const value_option = this.value;
       if(value_option =="简体中文"){
-        hi_html_viewer_app_language_简体中文_config();
-        localStorage.setItem("hi_html_viewer_language_storage","简体中文");
-        document.documentElement.lang ="zh"
+        hi_html_viewer_app_language_zh_Hans_config();
+        localStorage.setItem("hi_html_viewer_language_storage","zh_Hans");
+        document.documentElement.lang ="zh-Hans"
       } else if(value_option =="繁體中文"){
-          hi_html_viewer_app_language_繁體中文_config();
-          localStorage.setItem("hi_html_viewer_language_storage","繁體中文");
-          document.documentElement.lang ="zh"
+          hi_html_viewer_app_language_zh_Hant_config();
+          localStorage.setItem("hi_html_viewer_language_storage","zh_Hant");
+          document.documentElement.lang ="zh-Hant"
       } else if(value_option =="english"){
           hi_html_viewer_app_language_english_config();
           localStorage.setItem("hi_html_viewer_language_storage","english");

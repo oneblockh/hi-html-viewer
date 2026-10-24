@@ -5,7 +5,7 @@ let hi_html_viewer_ui_option_language=[]
 let hi_html_viewer_ui_option_settings_language=[]
 let hi_html_viewer_ui_option_about_language=[]
 //语言的翻译不一定100%准确
-function hi_html_viewer_app_language_简体中文_config(){
+function hi_html_viewer_app_language_zh_Hans_config(){
     hi_html_viewer_ui_menu_language=["打开文件","清空内容","输入URL","复制URL","拷贝文件","输入代码","粘贴代码","选项......."]
     hi_html_viewer_ui_top_side_language=["返回","前进","刷新","输入URL","菜单","全屏"]
     hi_html_viewer_ui_option_language=["选项","偏好设置","关于项目","关闭窗口"]
@@ -14,7 +14,7 @@ function hi_html_viewer_app_language_简体中文_config(){
     hi_html_viewer_ui_option_about_language=["关于项目","一个轻量多功能的html查看器","访问仓库","访问版本库"]
     hi_html_viewer_app_language_config()
 }
-function hi_html_viewer_app_language_繁體中文_config(){
+function hi_html_viewer_app_language_zh_Hant_config(){
     hi_html_viewer_ui_menu_language=["打開文件","清空內容","輸入URL","複製URL","拷貝文件","輸入代碼","貼上代碼","選項......."]
     hi_html_viewer_ui_top_side_language=["返回","前進","刷新","輸入URL","菜單","全螢幕"]
     hi_html_viewer_ui_option_language=["選項","偏好設定","關於項目","關閉窗口"]
@@ -29,7 +29,7 @@ function hi_html_viewer_app_language_english_config(){
     hi_html_viewer_ui_option_language=["Option","Preferences","About project","Close window"]
     hi_html_viewer_ui_option_settings_language=["Preferences","Add UTF-8 attribute to the URL","Top bar and menu bar transparent","App theme","App frame transparent","Language","Local storage","APP background transparent","Auto hide menu bar"]
     hi_html_viewer_ui_option_settings_select_option_language=["Add","NO add","Transparent","More transparent","NO transparent","System theme","Light theme","Dark theme","Clean local storage","Hide","NO hide"]
-    hi_html_viewer_ui_option_about_language=["About project","A simple HTML viewer","Visit repository","Visit releases"]
+    hi_html_viewer_ui_option_about_language=["About project","A lightweight HTML viewer","Visit repository","Visit releases"]
     hi_html_viewer_app_language_config()
 }
 function hi_html_viewer_app_language_config() {
