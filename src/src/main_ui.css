@@ -76,6 +76,7 @@ body{
 
 #hi_html_viewer_text_url{
     flex:1;
+    min-width: 50px;
     border-radius: 25px;
     border: 2px solid transparent;
     background-color: transparent;
@@ -139,6 +140,13 @@ body{
 #hi_html_viewer_clean_button,#hi_html_viewer_url_button,#hi_html_viewer_copy-url_button,#hi_html_viewer_copy-file_button,#hi_html_viewer_input-code_button,#hi_html_viewer_clipboard-code_button{
     border-radius: 3px;
 }
+#hi_html_viewer_option_settings div{
+    display: flex;
+}
+
+#hi_html_viewer_option_settings div span{
+    flex:1;
+}
 
 #hi_html_viewer_option_settings div select{
     background-color: transparent;
@@ -150,7 +158,6 @@ body{
     padding: 5px 3px;
     width: 200px;
     height: 30px;
-    float: right;
 }
 
 #hi_html_viewer_option_settings div select option{
@@ -174,12 +181,19 @@ body{
     border: 1px solid transparent;
     backdrop-filter:var(--hi_html_viewer-glass-backdrop-filter);
     border-radius: 19px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--hi_html_viewer-main-color) transparent;
+    scrollbar-arrow-color:transparent;
     box-shadow: var(--hi_html_viewer-line-shadow);
     transition: var(--hi_html_viewer-transition-action);
 }
 
 #hi_html_viewer_option::backdrop{
     background-color: rgba(25,25,25, 0.3);
+}
+
+#hi_html_viewer_option_hide_title_button{
+    padding: 3px 9px;
 }
 
 #hi_html_viewer_option button{
@@ -194,14 +208,10 @@ body{
     transition:var(--hi_html_viewer-transition-action);
 }
 
-#hi_html_viewer_option_hide_button{
-    padding: 3px 0;
-}
 #hi_html_viewer_option_settings,#hi_html_viewer_option_about{
     display: none;
     width: 500px;
-    min-width: 475px;
-    height: 300px;
+    height: 325px;
     padding: 11px;
     overflow-y: auto;
     scrollbar-width: thin;

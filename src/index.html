@@ -37,18 +37,17 @@
     </div>
     <dialog id="hi_html_viewer_option" role="dialog" aria-labelledby="选项" close>
             <div style="display: flex;">
-                <span id="hi_html_viewer_option_title" style="flex:1">选项</span>
+                <h3 id="hi_html_viewer_option_title" style="flex:1;margin: 0;">选项</h3>
                 <button id="hi_html_viewer_option_hide_title_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()">✕</button>
             </div>
-            <div>
-                <div style="margin-top: 8px;"></div>
+            <div style="margin-bottom: 19px;">
                 <input type="radio" id="hi_html_viewer_option_settings_button" name="option_page" value="hi_html_viewer_option_settings_button" checked>
                 <label for="hi_html_viewer_option_settings_button" id="hi_html_viewer_option_choose_settings_button">偏好设置</label>
                 <input type="radio" id="hi_html_viewer_option_about_button" name="option_page" value="hi_html_viewer_option_about_button">
                 <label for="hi_html_viewer_option_about_button" id="hi_html_viewer_option_choose_about_button">关于项目</label>
                 <div style="border-bottom: 1px solid var(--hi_html_viewer-main-color);margin-top: 8px;"></div>
                 <div id="hi_html_viewer_option_settings">
-                    <h2 id="hi_html_viewer_option_settings_tag">偏好设置</h2>
+                    <h3 id="hi_html_viewer_option_settings_tag">偏好设置</h3>
                     <div>
                         <span id="hi_html_viewer_show_utf-8_title">在链接里添加UTF-8属性</span>
                         <select id="hi_html_viewer_show_utf-8" title="在链接里添加UTF-8属性">
@@ -106,20 +105,18 @@
                     <br>
                 </div>
                 <div id="hi_html_viewer_option_about">
-                    <h2 id="hi_html_viewer_option_about_tag">关于项目</h2>
+                    <h3 id="hi_html_viewer_option_about_tag">关于项目</h3>
                     <div style="display:flex;">
                         <img src="favicon.ico" alt="hi html viewer" width="25px" height="25px" style="margin-top: 12px">
                         <h3 style="margin: 8px;">hi html viewer</h3>
                     </div>
                     <p id="hi_html_viewer_option_about_describe">一个轻量多功能的html查看器</p>
-                    <p>v2.0.300</p>
+                    <p>v2.0.312</p>
                     <button title="访问仓库" id="hi_html_viewer_option_open_repository_button" onclick="hi_html_viewer_option_open_repository()" role="link">访问仓库</button>
                     <span>|</span>
                     <button title="访问版本库" id="hi_html_viewer_option_open_releases_button" onclick="hi_html_viewer_option_open_releases()" role="link">访问版本库</button>
                 </div>
             </div>
-            <div style="border-bottom: 1px solid var(--hi_html_viewer-main-color);margin-bottom: 11px;"></div>
-            <button id="hi_html_viewer_option_hide_button" title="关闭窗口" onclick="hi_html_viewer_option_hide()" style="width: 100%;height:30px;">关闭窗口</button>
         </dialog>
 </header>
 <iframe id="hi_html_viewer_main_preview" title="hi html viewer" frameBorder="0" width="100%" height="93%" allow="autoplay;camera;microphone;geolocation;display-capture;gyroscope;accelerometer;magnetometer;clipboard-read;clipboard-write;web-share;xr-spatial-tracking;" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-top-navigation-by-user-activation allow-same-origin allow-downloads" src="data:text/html;text," role="main"></iframe>

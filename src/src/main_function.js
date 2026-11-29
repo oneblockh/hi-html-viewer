@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
     full_screen_var.style.display = "none";
   });
   window.addEventListener("blur", function () {
-    if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+    if (document.activeElement && document.activeElement.tagName==="IFRAME") {
       full_screen_var.style.display = "none";
     }
   });
@@ -149,15 +149,13 @@ function hi_html_viewer_url(){
   if (hi_html_viewer_language_storage=="zh_Hans"){let url = prompt("请输入URL", "");}
   else if (hi_html_viewer_language_storage=="zh_Hant"){let url = prompt("請輸入URL", "");}
   else{let url = prompt("Please input URL", "");}
-  if (url !== null) {
-    if (!url) return;
-    hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
-    hi_html_viewer_url_list_number=hi_html_viewer_url_list.length;
-    hi_html_viewer_url_list_number=hi_html_viewer_url_list_number+=1
-    hi_html_viewer_url_list.push(url);
-    iframe.src = url;
-    input_url.value =url
-  }
+  if (!url) return;
+  hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
+  hi_html_viewer_url_list_number=hi_html_viewer_url_list.length;
+  hi_html_viewer_url_list_number=hi_html_viewer_url_list_number+=1
+  hi_html_viewer_url_list.push(url);
+  iframe.src = url;
+  input_url.value =url
   hi_html_viewer_menu_auto_hide()
 }
 
@@ -204,12 +202,8 @@ function hi_html_viewer_input_code(){
 async function hi_html_viewer_clipboard_code(){
   const iframe = document.getElementById("hi_html_viewer_main_preview");
   const input_code = document.getElementById("hi_html_viewer_text_url");
-  let clipboard_code;
-  try{
-    const code = await navigator.clipboard.readText();
-    if (code ==""){return}
-    clipboard_code=code
-  } catch (err){return}
+  const clipboard_code = await navigator.clipboard.readText();
+  if (!clipboard_code){return}
   let default_code_config = "data:text/html;charset=utf-8;base64,"
   if (hi_html_viewer_show_text_unicode ==0){default_code_config = "data:text/html;base64,"}
   url = default_code_config+hi_html_viewer_base64(clipboard_code);

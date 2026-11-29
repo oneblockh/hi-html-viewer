@@ -29,7 +29,7 @@ function hi_html_viewer_app_language_english_config(){
     hi_html_viewer_ui_option_language=["Option","Preferences","About project","Close window"]
     hi_html_viewer_ui_option_settings_language=["Preferences","Add UTF-8 attribute to the URL","Top bar and menu bar transparent","App theme","App frame transparent","Language","Local storage","APP background transparent","Auto hide menu bar"]
     hi_html_viewer_ui_option_settings_select_option_language=["Add","NO add","Transparent","More transparent","NO transparent","System theme","Light theme","Dark theme","Clean local storage","Hide","NO hide"]
-    hi_html_viewer_ui_option_about_language=["About project","A lightweight HTML viewer","Visit repository","Visit releases"]
+    hi_html_viewer_ui_option_about_language=["About project","A lightweight html viewer","Visit repository","Visit releases"]
     hi_html_viewer_app_language_config()
 }
 function hi_html_viewer_app_language_config() {
@@ -69,8 +69,6 @@ function hi_html_viewer_app_language_config() {
     //这是一些选项
     //hi_html_viewer_ui_option_language
     document.getElementById('hi_html_viewer_option_title').innerHTML=hi_html_viewer_ui_option_language[0]
-    document.getElementById('hi_html_viewer_option_hide_button').innerHTML=hi_html_viewer_ui_option_language[3]
-    document.getElementById('hi_html_viewer_option_hide_button').title=hi_html_viewer_ui_option_language[3]
     document.getElementById('hi_html_viewer_option_hide_title_button').title=hi_html_viewer_ui_option_language[3]
     document.getElementById('hi_html_viewer_option_choose_settings_button').innerHTML=hi_html_viewer_ui_option_language[1]
     document.getElementById('hi_html_viewer_option_choose_about_button').innerHTML=hi_html_viewer_ui_option_language[2]
