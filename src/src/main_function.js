@@ -144,18 +144,18 @@ function hi_html_viewer_clean(){
 
 function hi_html_viewer_url(){
   const iframe = document.getElementById("hi_html_viewer_main_preview");
-  const input_url  = document.getElementById("hi_html_viewer_text_url");
+  const input_url = document.getElementById("hi_html_viewer_text_url");
   let hi_html_viewer_language_storage = localStorage.getItem("hi_html_viewer_language_storage");
-  if (hi_html_viewer_language_storage=="zh_Hans"){let url = prompt("请输入URL", "");}
-  else if (hi_html_viewer_language_storage=="zh_Hant"){let url = prompt("請輸入URL", "");}
-  else{let url = prompt("Please input URL", "");}
+  if (hi_html_viewer_language_storage=="zh_Hans"){url = prompt("请输入URL", "");}
+  else if (hi_html_viewer_language_storage=="zh_Hant"){url = prompt("請輸入URL", "");}
+  else{url = prompt("Please input URL", "");}
   if (!url) return;
   hi_html_viewer_url_list.slice(0,hi_html_viewer_url_list_number+1);
   hi_html_viewer_url_list_number=hi_html_viewer_url_list.length;
   hi_html_viewer_url_list_number=hi_html_viewer_url_list_number+=1
   hi_html_viewer_url_list.push(url);
   iframe.src = url;
-  input_url.value =url
+  input_url.value=url
   hi_html_viewer_menu_auto_hide()
 }
 
